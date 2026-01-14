@@ -90,6 +90,18 @@
 - deletion:
     - O(n) → traverse the list to find the record, then delete
 
+### SkipLists
+
+- probabilistic data structure
+- set of parallel linked lists
+- more efficient than SLL
+- data sorted in order
+- additional forward links are added in a randomized way → probabilistic, never the same skiplist with same items
+- during search, we can skip parts of the list
+- average time complexity is O(logn)
+
+![image.png](image.png)
+
 ### Circular queue
 
 - fixed size queue
@@ -141,7 +153,7 @@
     - factorial
     - worst/slowest case
 
-![image.png](image.png)
+![image.png](image%201.png)
 
 # Recursion
 
@@ -152,7 +164,7 @@
 - call stack will be eliminated from top to bottom
     - last function call will be evaluated first, until the call stack is empty
 
-![image.png](image%201.png)
+![image.png](image%202.png)
 
 ## Backtracking
 
@@ -247,6 +259,77 @@
     - base case for recursion until array size is 1
     - remerge subarrays
 
+## Heap sort
+
+- max-heap → ascending order
+- min-heap → descending order
+- swap last element with root, then heapify → restore heap property
+- heap is now shrunk to one element smaller → the swapped element is already in its correct place
+- repeat until size of heap is 1
+
+# Algorithms time complexity summary table
+
+| Algorithm/Cases | Best case | Average Case | Worst case | Space |
+| --- | --- | --- | --- | --- |
+| Bubble sort | O(n) | O(n^2) | O(n^2) |  |
+| Selection sort | O(n^2) | O(n^2) | O(n^2) |  |
+| Insertion sort | O(n) | O(n^2) | O(n^2) |  |
+| Merge sort | O(n log n) | O(n log n) | O(n log n) | O(n) |
+| Quick sort | O(n log n) | O(n log n) | O(n^2) | O(n) |
+| Linear search | O(1) | O(n) | O(n) |  |
+| Binary search | O(1) | O(log n) | O(log n) |  |
+| Heap sort | O(n log n) | O(n log n) | O(n log n) |  |
+
+# Data structures time complexity table
+
+| Structure/Cases | Best | Average | Worst |
+| --- | --- | --- | --- |
+| **Hash table** |  |  |  |
+| -Search | O(1) | O(1) | O(n) |
+| -Delete | O(1) | O(1) | O(n) |
+| -Insert | O(1) | O(1) | O(n) |
+| **Array** |  |  |  |
+| -Search | O(1) - first item | O(n) | O(n) |
+| -Delete | O(1) - unsorted, index known
+O(n) - ordered, need to shift | O(1) - unsorted, index known
+O(n) - ordered, need to shift | O(1) - unsorted, index known
+O(n) - ordered, need to shift |
+| -Insert | O(1) - unsorted
+O(n) - sorted | O(1) - unsorted
+O(n) - sorted | O(1) - unsorted
+O(n) - sorted |
+| **Linked list** |  |  |  |
+| -Search | O(1) - first item | O(n) | O(n) |
+| -Delete | O(1) - if pointer is known | O(n) - need to locate item | O(n) |
+| -Insert | O(1) - if pointer is known or at head | O(n) - search required | O(n) |
+| **Skip list** |  |  |  |
+| -Search | O(log n) | O(log n) | O(n) |
+| -Delete | O(log n) | O(log n) | O(n) |
+| -Insert | O(log n) | O(log n) | O(n) |
+| **Queue - simple array implementation** |  |  |  |
+| -Delete (dequeue at head) | O(1) - queue size 1 | O(n) - need shifting | O(n) |
+| -Insert (enqueue at tail) | O(1) | O(1) | O(1) |
+| **Queue - better implementation (circular queue or linked list)** |  |  |  |
+| -Delete (dequeue at head) | O(1) | O(1) | O(1) |
+| -Insert (enqueue at tail) | O(1) | O(1) | O(1) |
+| **Binary search tree** |  |  |  |
+| -Search | O(1) - first item (root) | O(log n) | O(n) - unbalanced, linked list type |
+| -Delete | O(1) - first item (root) and has 1 child | O(log n) | O(n) - unbalanced, linked list type |
+| -Insert | O(1) - tree is empty, or direct child of root | O(log n) | O(n) - unbalanced, linked list type |
+| **AVL tree - self balancing BST** |  |  |  |
+| -Search | O(log n) | O(log n) | O(log n) |
+| -Delete | O(log n) | O(log n) | O(log n) |
+| -Insert | O(log n) | O(log n) | O(log n) |
+| **Priority queue - implemented using unsorted array** |  |  |  |
+| -Search | O(1) - first item | O(n) | O(n) |
+| -Delete | O(1) - first item | O(n) | O(n) |
+| -Insert | O(1) | O(1) | O(1) |
+| **Priority queue - binary heap** |  |  |  |
+| -Search for min/max | O(1) | O(1) | O(1) |
+| -Search for arbitrary | O(1) - first item | O(n) | O(n) |
+| -Delete | O(1) - no swaps needed | O(log n) | O(log n) |
+| -Insert | O(1) - no swaps needed | O(log n) | O(log n) |
+
 # Binary trees
 
 - a hierarchical data structure
@@ -263,7 +346,7 @@
 - in a perfect binary tree all levels are completely filled
 - search is always O(n) → each node needs to be visited
 
-![image.png](image%202.png)
+![image.png](image%203.png)
 
 ## Binary search trees (BST)
 
@@ -332,9 +415,9 @@
 - visit neighbours before going deeper
 - usually implemented using a queue
 
-![image.png](image%203.png)
-
 ![image.png](image%204.png)
+
+![image.png](image%205.png)
 
 ## AVL trees
 
@@ -369,7 +452,7 @@
         - left rotation around the child
         - right rotation around the unbalanced node
 
-![image.png](image%205.png)
+![image.png](image%206.png)
 
 ## Splay trees
 
@@ -396,7 +479,7 @@
 - Double rotations
     - move node up by two levels
     - zigzag rotation (LR and RL in AVL)
-    - zigzig rotation
+    - zigzig rotation - no AVL equivalent, height of the tree is not reduced
 
 ### Insertion
 
@@ -422,13 +505,57 @@
 - if not found
     - splay last accessed item to the root
 
+# 2-3 Trees
+
+- multi-way search trees
+- each node contains 1 or 2 data items
+- every internal node has either 2 or 3 children
+- all leaves are on the same level
+- always balanced
+- number of data items in a node: M - 1
+- values in the left subtree are less than the left data item
+- values in the centre are greater than the left but less than the right
+- values in the right subtree are greater than the right item
+- 2-3 tree of height has between 2^(h-1) and 3^(h-1) leaf nodes
+
+## Operations
+
+### Insertion
+
+- locate where to insert (leaf node) like in a BST
+    - if node not full, insert data
+    - if node is full, insert data, then split the node
+    - promote middle item into parent node
+        - recursive operation, do it until there is no overflow in any node
+        - a new root may be created, and height is increased
+
+### Deletion
+
+- locate node like in BST
+- if data is in leaf node
+    - if node is full, simply delete it
+    - if node becomes empty, pull parent and merge with the sibling node if half empty
+
+## 2 node
+
+- contains one data item
+- has either 2 children or no children
+
+## 3 node
+
+- contains two data items
+- has either 3 children or node children
+
+![image.png](image%207.png)
+
 # B-Trees
 
 - self-balancing multi-way search tree of degree/order M
 - root node has no children or between 2 and M children
 - internal nodes (all except root) have between  ⌈M / 2⌉ and M children
     - keep minimum nodes to keep balance
-- number of keys in each node: M - 1
+- each node except root have minimum 2 keys
+- number of keys(data items) in each node: M - 1
     - example: a B-tree of degree 3
         - 3/2 and 3 children → between 2 and 3 children
         - 2 keys in each node
@@ -457,6 +584,27 @@
     - if node not full, insert data
     - if node is full, split into two and middle key is promoted upwards into parent node
         - recursive operation if parent is full
+    - only time the root increases its height, if the root node is full and need to split it
+        - always grows in root, not leaf
+- deletion
+    - locate item like normal search
+    - if no underflow, simply delete
+        - if node has more than minimum key count
+    - if underflow, we take from a sibling
+        - smallest from the right
+        - or largest from the left
+        - taking directly from a sibling would violate BST rules
+        - we take the parent to the underflowing node
+        - then make the taken sibling the new parent (separator)
+    - if we are not able to take from the sibling:
+        - both siblings have minimum key count
+        - take the sibling, the node we deleted, and their separator (parent) and merge them
+        - apply this recursively if parent node ends up too few keys → either take from sibling if possible, or merging
+    - if we delete from internal node, not leaf
+        - we need a new separator
+            - largest from left subtree
+            - largest from right subtree
+        - if the node we took a new separator underflows, we take from sibling or merge
 
 ## B+ Tree
 
@@ -465,7 +613,7 @@
     - data is in sorted order
 - has 2 type of nodes:
     - internal nodes
-        - pointers to children
+        - pointers to children → like sign post
         - navigational purposes only
         - doesn’t hold actual data
     - leaf nodes
@@ -473,6 +621,35 @@
         - chained together like a linked list
             - faster retrieval
             - can go easily from one leaf to the next without going back up the tree
+            - efficient range query
+- min keys: CEIL(((m-1)/2)
+    - for leaf node
+
+### Searching
+
+- number of steps from root to leaf always the same
+    - all leaves are on the same level
+    - O(log n) search time
+
+### Insertion
+
+- find place like in search
+- insert key in sorted order
+    - if node has space, insertion is done
+    - if node is full, split node, and promote middle element to parent as a separator
+    - recursive operation
+
+### Deletion
+
+- locate data item
+- if node underflows after deletion
+    - check if can borrow from sibling
+        - if they would underflow after borrowing, we can’t
+        - if not merge with one of the siblings
+        - if a parent key becomes obsolete, delete it → it is just a separator, not actual data
+    - if borrowing is possible
+        - borrow from left or right sibling one node
+        - update parent separator to not violate the BST rule
 
 # Hashing
 
@@ -518,7 +695,7 @@
 - closed addressing
     - chaining collided items in a linked list
 
-![image.png](image%206.png)
+![image.png](image%208.png)
 
 # Heap & priority queue
 
@@ -539,17 +716,18 @@
 
 - each node is smaller than or equal to its children
 
-![image.png](image%207.png)
+![image.png](image%209.png)
 
 ### Max-heap
 
 - each node is greater than or equal to its children
 
-![image.png](image%208.png)
+![image.png](image%2010.png)
 
 ### Insertion
 
 - inserted on the bottom level
+- look for next available spot
 - inserted as next leaf
     - if level is full, inserted as first node on the next level on the left
 - insertion may destroy the heap property → needs to be corrected
@@ -562,6 +740,7 @@
 - heat property needs to be corrected
     - take the last node from the bottom to the root
     - swap items with the root to restore heap property → shifting down
+    - always swap with largest/lowest depending if max-heap or min-heap
 
 ### Array representation
 
@@ -570,7 +749,7 @@
     - index_right_child ⇒ index_parent * 2 + 2
     - index_parent = (index_child - 1) / 2
 
-![image.png](image%209.png)
+![image.png](image%2011.png)
 
 # Huffman coding
 
@@ -619,7 +798,7 @@
 - start creating a binary tree where parent of leaf nodes is the sum of its frequencies
 - repeating until all done
 
-![image.png](image%2010.png)
+![image.png](image%2012.png)
 
 # Graphical data structures
 
@@ -641,13 +820,13 @@
     - each edge is assigned with a weight
     - usually represents cost, distance or other measuring unit
 
-![image.png](image%2011.png)
+![image.png](image%2013.png)
 
 ## Adjacency matrix
 
 - n-by-n boolean matrix
     - one row and one column for each of the n vertices
-    - element in i-th row and j-th column is 1, if there is an edge from i to j
+    - element in i-th row and j-th column is 1, if there is an edge from i to j, otherwise 0
     - for a weighted graph, it is the weight of the edge
 - O(1) lookup for edge from vertex X to Y
 - undirected graph → symmetrical around the diagonal
@@ -657,9 +836,9 @@
 
  
 
-![image.png](image%2012.png)
+![image.png](image%2014.png)
 
-![image.png](image%2013.png)
+![image.png](image%2015.png)
 
 ## Adjacency list
 
@@ -671,7 +850,7 @@
     - deletion O(e) → traverse list to locate corresponding vertex
     - determine if edge exists from X to Y, search X’s linked list O(v)
 
-![image.png](image%2014.png)
+![image.png](image%2016.png)
 
 ## Matrix and list comparison
 
@@ -688,6 +867,7 @@
 
 ## Depth first search (DFS)
 
+- start an arbitrary node to start from
 - traverse as deep as possible to a dead end
 - once dead end reached, backtrack to find another path to a dead end
 - time O(v+e)
@@ -695,8 +875,9 @@
 ## Breadth first search (BFS)
 
 - time O(v+e)
+- start at an arbitrary node
 - explore neighbours first, before visiting next level neighbours
-- implemented with a queue
+- implemented using a queue
 
 ## Greedy algorithms
 
@@ -777,3 +958,4 @@ My recommendation of videos to watch that helped me for each topic - it may not 
 - Dijkstra 2: [https://www.youtube.com/watch?v=EFg3u_E6eHU](https://www.youtube.com/watch?v=EFg3u_E6eHU)
 - Prim’s algorithm: [https://www.youtube.com/watch?v=cplfcGZmX7I](https://www.youtube.com/watch?v=cplfcGZmX7I)
 - Kruskal’s algorithm: [https://www.youtube.com/watch?v=71UQH7Pr9kU](https://www.youtube.com/watch?v=71UQH7Pr9kU)
+- Heap sort: [https://www.youtube.com/watch?v=qpRHbGpKoPA](https://www.youtube.com/watch?v=qpRHbGpKoPA)
